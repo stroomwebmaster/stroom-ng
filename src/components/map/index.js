@@ -23,7 +23,6 @@ const Map = ({ content, address }) => (
 							<span class={style.label} aria-hidden="true">{address.name}</span>
 						)}
 					</div>
-					<div class={`col-span-4 md:col-start-4 md:col-span-5 lg:col-start-5 lg:col-span-8 relative left-0 bg-blue ${style.overlay}`} />
 				</div>
 			</div>
 		</div>

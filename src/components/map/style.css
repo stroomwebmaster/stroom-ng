@@ -1,8 +1,11 @@
 .container {
     height: 400px;
-    /* Dark enough that the blue overlay blend turns the map deep blue with black labels */
-    filter: grayscale(100%) brightness(0.5) contrast(1.4);
-    -webkit-filter: grayscale(100%) brightness(0.5) contrast(1.4);
+    /*
+     * Turns the map deep blue with black labels. Plain filter functions only: Safari
+     * applies neither mix-blend-mode nor SVG filters to a cross-origin iframe.
+     */
+    filter: grayscale(100%) brightness(0.16) contrast(1.11) sepia(1) hue-rotate(199deg) saturate(27) brightness(0.91);
+    -webkit-filter: grayscale(100%) brightness(0.16) contrast(1.11) sepia(1) hue-rotate(199deg) saturate(27) brightness(0.91);
 }
 
 /* The embed centres on the coordinates and can't be panned, so the pin's tip stays at 50%/50% */
@@ -17,13 +20,4 @@
     font-size: 16px;
     font-weight: bold;
     color: #282828;
-}
-
-.overlay {
-    top: -400px;
-    height: 400px;
-    pointer-events: none;
-    mix-blend-mode: overlay;
-    filter: saturate(10) opacity(1);
-    -webkit-filter: saturate(10) opacity(1);
 }
